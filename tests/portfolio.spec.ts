@@ -135,7 +135,7 @@ test("WCAG AA automated audit, dark/light and mobile French", async ({
     }, theme);
     await page.emulateMedia({ reducedMotion: "reduce" });
     const results = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
     reports.push({ path, theme, violations: results.violations });
   }

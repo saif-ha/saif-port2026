@@ -1,10 +1,20 @@
 "use client";
 import dynamic from "next/dynamic";
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
-import type { Locale } from "../../content/site";
+import { groups, type Locale } from "../../content/site";
+import { topologyPositions } from "../../content/topology";
+import {
+  Radar,
+  ScanLine,
+  Cloud,
+  Network,
+  Code2,
+  ShieldCheck,
+} from "lucide-react";
+const groupIcons = [Radar, ScanLine, Cloud, Network, Code2];
 const Scene = dynamic(() => import("./WorldScene"), {
   ssr: false,
-  loading: () => <StaticGlobe />,
+  loading: () => <div className="scene-loading" />,
 });
 export function StaticGlobe() {
   return (
@@ -83,7 +93,9 @@ export default function SceneGate({
   const [lost, setLost] = useState(false);
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const small = matchMedia("(max-width: 767px)");
+    const small = matchMedia(
+      mode === "topology" ? "(max-width: 900px)" : "(max-width: 767px)",
+    );
     let timer: ReturnType<typeof setTimeout>;
     const check = () => {
       clearTimeout(timer);
@@ -125,7 +137,7 @@ export default function SceneGate({
       motion.removeEventListener("change", check);
       small.removeEventListener("change", check);
     };
-  }, []);
+  }, [mode]);
   const fallback =
     mode === "globe" ? (
       <StaticGlobe />
@@ -134,34 +146,82 @@ export default function SceneGate({
         ◇
       </span>
     ) : (
-      <div className="topology-static" aria-hidden="true">
-        SOC ── Cloud ── DevSecOps
-        <br />
-        │&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;│
-        <br />
-        Systems ── Development
-      </div>
+      <svg
+        className="topology-lines"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        {topologyPositions.map(([x, y], i) => (
+          <path key={i} d={`M50 50 L${x} ${y}`} />
+        ))}
+      </svg>
     );
   return (
     <div
       ref={ref}
       className={`scene scene-${mode}`}
-      aria-hidden="true"
+      aria-hidden={mode === "topology" ? undefined : true}
       data-renderer={ready && !lost ? "webgl" : "fallback"}
     >
-      <Boundary fallback={fallback}>
-        {ready && !lost ? (
-          <Scene
-            mode={mode}
-            visible={visible}
-            lang={lang}
-            onSelect={onSelect}
-            onLost={() => setLost(true)}
-          />
-        ) : (
-          fallback
-        )}
-      </Boundary>
+      <div className="scene-visual" aria-hidden="true">
+        <Boundary fallback={fallback}>
+          {ready && !lost ? (
+            <Scene
+              mode={mode}
+              visible={visible}
+              lang={lang}
+              onSelect={onSelect}
+              onLost={() => setLost(true)}
+            />
+          ) : (
+            fallback
+          )}
+        </Boundary>
+      </div>
+      {mode === "topology" && (
+        <>
+          <div className="topology-core" aria-hidden="true">
+            <ShieldCheck size={32} />
+            <span>{lang === "fr" ? "Sécurité" : "Security"}</span>
+          </div>
+          <div className="topology-cards">
+            {groups.map((group, i) => {
+              const Icon = groupIcons[i];
+              return (
+                <div
+                  className="topology-card"
+                  key={group.name.en}
+                  style={{
+                    left: `${topologyPositions[i][0]}%`,
+                    top: `${topologyPositions[i][1]}%`,
+                  }}
+                >
+                  <h3>
+                    <span className="topology-icon">
+                      <Icon size={22} />
+                    </span>
+                    {group.name[lang]}
+                  </h3>
+                  <div>
+                    {group.skills.slice(0, 3).map((skill) => (
+                      <button key={skill} onClick={() => onSelect?.(skill)}>
+                        {skill}
+                      </button>
+                    ))}
+                  </div>
+                  <a href={`#skill-group-${i}`}>
+                    {lang === "fr"
+                      ? `Voir les ${group.skills.length} compétences`
+                      : `View all ${group.skills.length} skills`}{" "}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
     </div>
   );
 }

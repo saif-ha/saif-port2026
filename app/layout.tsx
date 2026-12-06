@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { description, headline, origin } from "../content/site";
 import "./globals.css";
+import "./design.css";
 const display = Space_Grotesk({
   variable: "--font-display",
   subsets: ["latin"],

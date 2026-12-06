@@ -1,9 +1,10 @@
 "use client";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { groups, type Locale } from "../../content/site";
+import { type Locale } from "../../content/site";
+import { topologyPositions } from "../../content/topology";
 const cyan = "#69d9ed";
 function point(lat: number, lon: number, r = 1.8) {
   const a = (lat * Math.PI) / 180,
@@ -129,78 +130,35 @@ function Globe() {
     </group>
   );
 }
-function Topology({
-  lang,
-  onSelect,
-}: {
-  lang: Locale;
-  onSelect?: (s: string) => void;
-}) {
-  const [hover, setHover] = useState<string | null>(null);
+function Topology() {
+  const { viewport } = useThree();
   return (
     <group>
-      {groups.map((group, i) => {
-        const a = (i * Math.PI * 2) / 5;
+      {topologyPositions.map(([x, y], i) => {
         const center: [number, number, number] = [
-          Math.cos(a) * 2,
-          Math.sin(a) * 1.15,
+          (x / 100 - 0.5) * viewport.width,
+          (0.5 - y / 100) * viewport.height,
           0,
         ];
         return (
           <group key={i}>
             <Line
-              points={[[0, 0, -0.3], center]}
+              points={[[0, 0, 0], center]}
               color={cyan}
+              lineWidth={2}
               transparent
-              opacity={0.35}
+              opacity={0.65}
             />
             <mesh position={center}>
-              <icosahedronGeometry args={[0.12, 0]} />
+              <icosahedronGeometry args={[0.16, 0]} />
               <meshBasicMaterial color={cyan} />
             </mesh>
-            <Label
-              text={group.name[lang]}
-              position={[center[0], center[1] + 0.25, 0]}
-            />
-            {group.skills.map((s, j) => {
-              const p: [number, number, number] = [
-                center[0] +
-                  Math.cos((j * Math.PI * 2) / group.skills.length) * 0.5,
-                center[1] +
-                  Math.sin((j * Math.PI * 2) / group.skills.length) * 0.38,
-                0,
-              ];
-              return (
-                <group key={s}>
-                  <Line
-                    points={[center, p]}
-                    color={hover === s ? "white" : cyan}
-                    transparent
-                    opacity={hover === s ? 1 : 0.25}
-                  />
-                  <mesh
-                    position={p}
-                    onPointerOver={() => setHover(s)}
-                    onPointerOut={() => setHover(null)}
-                    onClick={() => onSelect?.(s)}
-                  >
-                    <sphereGeometry
-                      args={[hover === s ? 0.08 : 0.05, 10, 10]}
-                    />
-                    <meshBasicMaterial color={hover === s ? "white" : cyan} />
-                  </mesh>
-                  {hover === s && (
-                    <Label text={s} position={[p[0], p[1] - 0.2, p[2] + 0.1]} />
-                  )}
-                </group>
-              );
-            })}
           </group>
         );
       })}
-      <mesh>
-        <icosahedronGeometry args={[0.3, 0]} />
-        <meshStandardMaterial color={cyan} wireframe />
+      <mesh rotation={[0.2, 0.4, 0]}>
+        <icosahedronGeometry args={[0.42, 0]} />
+        <meshBasicMaterial color={cyan} wireframe transparent opacity={0.7} />
       </mesh>
     </group>
   );
@@ -248,8 +206,6 @@ function Shield() {
 export default function WorldScene({
   mode,
   visible,
-  lang,
-  onSelect,
   onLost,
 }: {
   mode: "globe" | "topology" | "shield";
@@ -262,7 +218,7 @@ export default function WorldScene({
     <Canvas
       dpr={[1, 1.5]}
       frameloop={visible ? "always" : "never"}
-      camera={{ position: [0, 0, mode === "topology" ? 6.1 : 6.1], fov: 48 }}
+      camera={{ position: [0, 0, 6.1], fov: 48 }}
       gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       onCreated={({ gl }) => {
         gl.domElement.addEventListener(
@@ -281,7 +237,7 @@ export default function WorldScene({
       {mode === "globe" ? (
         <Globe />
       ) : mode === "topology" ? (
-        <Topology lang={lang} onSelect={onSelect} />
+        <Topology />
       ) : (
         <Shield />
       )}

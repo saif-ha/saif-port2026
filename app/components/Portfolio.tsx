@@ -20,6 +20,9 @@ import {
   Code2,
   Mail,
   X,
+  Radar,
+  Cloud,
+  Fingerprint,
 } from "lucide-react";
 import { copy, email, groups, timeline, type Locale } from "../../content/site";
 import { projects } from "../../content/projects";
@@ -232,7 +235,11 @@ export default function Portfolio({ lang }: { lang: Locale }) {
           <span className="brand-mark">s/h</span>
           <span>
             Saif Harbaoui
-            <span className="brand-sub">Development & security</span>
+            <span className="brand-sub">
+              {lang === "fr"
+                ? "Développement & sécurité"
+                : "Development & security"}
+            </span>
           </span>
         </Link>
         <nav
@@ -304,14 +311,38 @@ export default function Portfolio({ lang }: { lang: Locale }) {
             </div>
           </div>
           <div className="hero-visual">
+            <div className="orbit orbit-one" aria-hidden="true" />
+            <div className="orbit orbit-two" aria-hidden="true" />
             <div className="visual-header">
               <span>
                 <span className="status-dot" />
                 Tunis / 36.8065° N
               </span>
-              <span>01: SECURITY LAB</span>
+              <span>SSIR / TEK-UP</span>
             </div>
             <SceneGate />
+            <div className="hero-capability capability-detection">
+              <Radar size={20} />
+              <span>
+                {lang === "fr" ? "Détection" : "Detection"}
+                <small>SOC / Blue Team</small>
+              </span>
+            </div>
+            <div className="hero-capability capability-cloud">
+              <Cloud size={20} />
+              <span>
+                {lang === "fr" ? "Sécurité cloud" : "Cloud security"}
+                <small>AWS / DevSecOps</small>
+              </span>
+            </div>
+            <div className="hero-identity">
+              <Image src="/profile.png" alt="" width={52} height={60} />
+              <div>
+                <span>Saif Eddine Harbaoui</span>
+                <small>{c.badge}</small>
+              </div>
+              <Fingerprint size={26} />
+            </div>
             <div className="visual-footer">
               <span>{c.globe}</span>
               <ShieldCheck size={18} />
@@ -361,7 +392,8 @@ export default function Portfolio({ lang }: { lang: Locale }) {
           <div className="projects-grid">
             {filtered.map((p, i) => (
               <article
-                className={`project ${i === 0 && category !== "development" ? "featured" : ""}`}
+                className={`project project-${p.category} ${i === 0 && category !== "development" ? "featured" : ""}`}
+                data-project={p.slug}
                 key={p.slug}
                 onPointerMove={tilt}
                 onPointerLeave={(e) => {
@@ -372,7 +404,11 @@ export default function Portfolio({ lang }: { lang: Locale }) {
                   <span>
                     {p.category === "security" ? c.security : c.development}
                   </span>
-                  <ShieldCheck size={19} />
+                  {p.category === "security" ? (
+                    <ShieldCheck size={22} />
+                  ) : (
+                    <Code2 size={22} />
+                  )}
                 </div>
                 <Architecture steps={p.flow} />
                 <div className="project-content">
@@ -436,8 +472,12 @@ export default function Portfolio({ lang }: { lang: Locale }) {
           </div>
           <SceneGate mode="topology" lang={lang} onSelect={selectSkill} />
           <div className="skill-groups">
-            {groups.map((g) => (
-              <div className="skill-group" key={g.name.en}>
+            {groups.map((g, i) => (
+              <div
+                className="skill-group"
+                id={`skill-group-${i}`}
+                key={g.name.en}
+              >
                 <h3>{g.name[lang]}</h3>
                 <div className="skill-buttons">
                   {g.skills.map((s) => (
