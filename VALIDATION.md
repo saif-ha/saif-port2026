@@ -2,23 +2,23 @@
 
 Production build tested locally on Windows with Node, Chromium and Lighthouse 13.7.0.
 
-| Check                                | Result                                                              |
-| ------------------------------------ | ------------------------------------------------------------------- |
-| Production build / strict TypeScript | Pass                                                                |
-| ESLint                               | Pass, no warnings                                                   |
-| Prettier                             | Pass                                                                |
-| npm audit (all dependencies)         | 0 vulnerabilities                                                   |
-| Playwright                           | 5 scenarios passed                                                  |
-| axe WCAG 2 A/AA and 2.1 A/AA         | No violations in tested dark/light desktop and French mobile states |
-| Unsupported credential search        | No matches in current source or generated CV                        |
-| CV visual inspection                 | Both pages checked, no clipping                                     |
+| Check                                   | Result                                                              |
+| --------------------------------------- | ------------------------------------------------------------------- |
+| Production build / strict TypeScript    | Pass                                                                |
+| ESLint                                  | Pass, no warnings                                                   |
+| Prettier                                | Pass                                                                |
+| npm audit (all dependencies)            | 0 vulnerabilities                                                   |
+| Playwright                              | 5 scenarios passed                                                  |
+| axe WCAG 2 A/AA and 2.1 A/AA and 2.2 AA | No violations in tested dark/light desktop and French mobile states |
+| Unsupported credential search           | No matches in current source or generated CV                        |
+| CV visual inspection                    | Both pages checked, no clipping                                     |
 
 ## Lighthouse
 
 | Profile | Performance | Accessibility | Best practices | SEO | LCP   | TBT   |
 | ------- | ----------- | ------------- | -------------- | --- | ----- | ----- |
-| Desktop | 100         | 100           | 100            | 100 | 0.2 s | 50 ms |
-| Mobile  | 99          | 100           | 100            | 100 | 0.8 s | 90 ms |
+| Desktop | 99          | 100           | 100            | 100 | 0.2 s | 90 ms |
+| Mobile  | 100         | 100           | 100            | 100 | 0.8 s | 60 ms |
 
 HTML and JSON reports are in `reports/`. Measurements use the local production server, not the public Vercel deployment. Desktop captures confirm real WebGL canvases for globe, topology and shield (`renderers.json`). Mobile intentionally uses fallback. Lighthouse is a load-time benchmark and does not establish sustained GPU frame rate or long-session battery cost.
 
@@ -38,3 +38,7 @@ HTML and JSON reports are in `reports/`. Measurements use the local production s
 - Measure the deployed securityheaders.com grade and production Lighthouse; these were not claimed or fabricated.
 - Confirm missing project repository URLs and supply optional screenshots. See `TODO_ASSETS.md`.
 - The complete automated checks are not a substitute for manual assistive-technology testing.
+
+## Visual refinement follow-up
+
+The complete visual refresh passed all five browser scenarios. After increasing the mobile language target size, the responsive and expanded WCAG 2.2 checks were rerun and passed. Latest Lighthouse results above cover the refreshed production build. Skill-map headings and controls now use accessible HTML instead of tiny canvas text.
