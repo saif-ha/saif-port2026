@@ -1,92 +1,72 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, Manrope } from "next/font/google";
+import { headers } from "next/headers";
+import { Analytics } from "@vercel/analytics/next";
+import { description, headline, origin } from "../content/site";
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Space_Grotesk({
+  variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Manrope({
+  variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
-
 export const metadata: Metadata = {
-  metadataBase: new URL("https://saifharbaoui.dev"),
+  metadataBase: new URL(origin),
   title: {
-    default: "Saif Eddine Harbaoui — Full Stack Developer & DevOps Engineer",
+    default: `Saif Eddine Harbaoui — ${headline}`,
     template: "%s | Saif Eddine Harbaoui",
   },
-  description:
-    "RHCSA-certified Full Stack Developer from Tunisia specializing in Python/FastAPI, Angular, Flutter, and DevOps. Building scalable web & mobile applications with a security-first, Linux-native mindset.",
-  keywords: [
-    "Saif Eddine Harbaoui",
-    "Full Stack Developer",
-    "DevOps Engineer",
-    "RHCSA",
-    "Python",
-    "FastAPI",
-    "Angular",
-    "Flutter",
-    "Tunisia",
-    "Remote Developer",
-    "Software Engineer",
-  ],
-  authors: [{ name: "Saif Eddine Harbaoui", url: "https://github.com/saif-ha" }],
-  creator: "Saif Eddine Harbaoui",
+  description,
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: "https://saifharbaoui.dev",
-    title: "Saif Eddine Harbaoui — Full Stack Developer & DevOps Engineer",
-    description:
-      "RHCSA-certified Full Stack Developer building scalable web & mobile applications with a security-first, Linux-native mindset.",
-    siteName: "Saif Eddine Harbaoui Portfolio",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Saif Eddine Harbaoui — Full Stack Developer",
-      },
-    ],
+    url: origin,
+    siteName: "Saif Eddine Harbaoui",
+    title: `Saif Eddine Harbaoui — ${headline}`,
+    description,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Saif Eddine Harbaoui — Full Stack Developer & DevOps Engineer",
-    description:
-      "RHCSA-certified Full Stack Developer building scalable web & mobile applications with a security-first, Linux-native mindset.",
-    images: ["/og-image.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
-  category: "technology",
+  twitter: { card: "summary_large_image", images: ["/opengraph-image"] },
+  robots: { index: true, follow: true },
 };
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
+  const h = await headers();
+  const nonce = h.get("x-nonce") || undefined;
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      lang={h.get("x-language") === "fr" ? "fr" : "en"}
+      className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen antialiased">{children}</body>
+      <body>
+        {children}
+        <script
+          nonce={nonce}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Person",
+              name: "Saif Eddine Harbaoui",
+              url: origin,
+              description,
+              jobTitle: headline,
+              sameAs: [
+                "https://github.com/saif-ha",
+                "https://www.linkedin.com/in/harbaoui-saifeddine29/",
+              ],
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+        {process.env.VERCEL && <Analytics />}
+      </body>
     </html>
   );
 }
