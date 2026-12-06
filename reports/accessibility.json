@@ -1,0 +1,17 @@
+[
+  {
+    "path": "/?fallback=1",
+    "theme": "dark",
+    "violations": []
+  },
+  {
+    "path": "/?fallback=1",
+    "theme": "light",
+    "violations": []
+  },
+  {
+    "path": "/fr?fallback=1",
+    "theme": "dark",
+    "violations": []
+  }
+]

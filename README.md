@@ -1,149 +1,44 @@
-# Saif Eddine Harbaoui — Developer Portfolio
+# Saif Eddine Harbaoui — portfolio
 
-A modern, production-ready portfolio website built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**.
+Next.js App Router portfolio for a full-stack developer and cybersecurity engineering student seeking a six-month PFE internship in 2027. English at `/`, French at `/fr`.
 
-## 🚀 Quick Start
+## Run and validate
 
-```bash
-# Install dependencies
-npm install
+Node.js 22+ recommended. Run `npm ci`, then `npm run dev`. Production validation: `npm run lint`, `npm run format:check`, `npm run build`, `npm test`, `npm audit`.
 
-# Run development server
-npm run dev
+Playwright starts a production server on port 3000 (build first). Install Chromium with `npx playwright install chromium`. Reports and desktop/tablet/mobile screenshots live in `reports/`.
+
+## Content
+
+- `content/site.ts`: localized text, skills and timeline.
+- `content/projects.ts`: typed, brief-backed project stories and diagrams. Set `github` only for a confirmed repository.
+- `public/cv.pdf`: owner-authorized corrected CV; regenerate with `python scripts/create_cv.py` (PyMuPDF required).
+- `public/certificates/`: original supplied documents. ICCA verification URL comes from its QR code.
+- `TODO_ASSETS.md`: missing source links, screenshots and configuration.
+
+Training is distinct from certification; lab metrics are distinct from production results. Optional lab notes are omitted until factual copy is supplied.
+
+## Contact
+
+Copy `.env.example` to `.env.local` and set the same variables in Vercel: `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (verified sender), `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`.
+
+Recipient: existing portfolio email in `content/site.ts`. No credentials included. Unconfigured delivery/limiter returns 503; the UI reports failure and retains its email fallback. Success means provider acceptance, not guaranteed inbox arrival. Tests do not send external email.
+
+The route accepts the production origin (plus its own origin in development). Explicitly allow a trusted preview origin before testing preview delivery. Rate limit: three submissions per ten minutes per Vercel-controlled IP; conservative shared bucket outside Vercel. Configure trusted ingress for other hosts. No form bodies are logged; plain-text emails avoid HTML interpolation.
+
+## Rendering and security
+
+Server-rendered content; deferred React Three Fiber globe/topology/shield. Reduced motion, mobile, low memory, data-saving or WebGL failure preserves static visuals. `?fallback=1` reproduces the fallback. Procedural geometry, instanced markers, capped DPR, offscreen pause, no external 3D assets. Text skill buttons remain keyboard accessible.
+
+Proxy creates per-request script nonces, requiring dynamic rendering. Inline styles support motion/WebGL layout; production scripts never use unsafe-eval. Other headers are in `next.config.ts`. Vercel Analytics loads only in Vercel environments and must be enabled in the project.
+
+## Lighthouse
+
+Start production server, then run:
+
+```sh
+npx lighthouse http://localhost:3000 --output=html --output=json --output-path=reports/lighthouse-mobile --chrome-flags="--headless --enable-unsafe-swiftshader" --quiet
+npx lighthouse http://localhost:3000 --preset=desktop --output=html --output=json --output-path=reports/lighthouse-desktop --chrome-flags="--headless --enable-unsafe-swiftshader" --quiet
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
----
-
-## 📁 Project Structure
-
-```
-saifha-port/
-├── public/
-│   ├── cv.pdf                    ← Your CV (replace with updated version)
-│   └── projects/                 ← Screenshot folder (add your images here)
-│       ├── super-control.png
-│       ├── khedmago.png
-│       ├── edu-platform.png
-│       └── ecommerce.png
-├── app/
-│   ├── layout.tsx                ← Root layout, metadata, fonts
-│   ├── page.tsx                  ← Home page (assembles all sections)
-│   ├── globals.css               ← Design tokens + Tailwind v4 theme
-│   ├── sitemap.ts                ← SEO sitemap
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── Navbar.tsx
-│   │   │   └── Footer.tsx
-│   │   ├── sections/
-│   │   │   ├── Hero.tsx
-│   │   │   ├── About.tsx
-│   │   │   ├── Skills.tsx
-│   │   │   ├── Projects.tsx
-│   │   │   ├── Experience.tsx
-│   │   │   ├── Certifications.tsx
-│   │   │   └── Contact.tsx
-│   │   └── ui/
-│   │       ├── AnimatedSection.tsx
-│   │       ├── SectionHeading.tsx
-│   │       ├── ProjectCard.tsx
-│   │       ├── SkillBadge.tsx
-│   │       ├── TimelineItem.tsx
-│   │       └── CertBadge.tsx
-│   ├── data/
-│   │   ├── projects.ts           ← Edit project content here
-│   │   ├── skills.ts             ← Edit skills here
-│   │   ├── experience.ts         ← Edit work history here
-│   │   └── certifications.ts     ← Edit certifications here
-│   └── lib/
-│       └── utils.ts
-└── README.md
-```
-
----
-
-## ☁️ Deploy to Vercel
-
-### Option A — Vercel CLI (recommended)
-```bash
-npm i -g vercel
-vercel --prod
-```
-
-### Option B — GitHub Import
-1. Push this repo to GitHub
-2. Go to [vercel.com/new](https://vercel.com/new)
-3. Import your repository
-4. Vercel auto-detects Next.js — click **Deploy**
-5. Done! 🎉
-
-### Environment Variables
-No environment variables are required for the default mailto form setup.
-
-If you switch to Formspree, add:
-```
-NEXT_PUBLIC_FORMSPREE_ID=your_form_id
-```
-
----
-
-## ✅ Personalization Checklist
-
-Before going live, complete the following:
-
-### Content
-- [ ] Replace `public/cv.pdf` with your latest CV
-- [ ] Update the `metadataBase` URL in `app/layout.tsx` → your actual domain
-- [ ] Update `sitemap.ts` URL → your actual domain
-
-### Project Screenshots
-- [ ] Add `public/projects/super-control.png` (1280×720 recommended)
-- [ ] Add `public/projects/khedmago.png`
-- [ ] Add `public/projects/edu-platform.png`
-- [ ] Add `public/projects/ecommerce.png`
-- [ ] Update `image` field in `app/data/projects.ts` for each project
-
-### Project Links
-- [ ] Update `github` links in `app/data/projects.ts` to actual repo URLs
-- [ ] Add `demo` URLs in `app/data/projects.ts` when available
-
-### Contact Form (Optional Upgrade)
-The form currently uses a `mailto:` fallback. To receive submissions without opening an email client:
-1. Sign up at [Formspree.io](https://formspree.io) (free tier available)
-2. Create a form and copy your endpoint URL (e.g., `https://formspree.io/f/xabcdefg`)
-3. In `app/components/sections/Contact.tsx`, replace the `handleSubmit` function with a `fetch()` POST to your Formspree endpoint
-
-### SEO & Social
-- [ ] Add `public/og-image.png` (1200×630px) for Open Graph social cards
-- [ ] Add `public/favicon.ico` (or replace existing)
-- [ ] Verify your domain in Google Search Console after deploy
-
----
-
-## 🛠 Tech Stack
-
-| Tech | Version | Purpose |
-|------|---------|---------|
-| Next.js | 16 | Framework (App Router) |
-| React | 19 | UI library |
-| TypeScript | 5 | Type safety |
-| Tailwind CSS | 4 | Styling |
-| Framer Motion | latest | Animations |
-| Lucide React | latest | Icons |
-| React Icons | latest | Brand icons |
-
----
-
-## 🎨 Design System
-
-Colors, fonts, and spacing are defined as CSS custom properties in `app/globals.css` under `@theme inline { ... }`. Edit them to change the global palette instantly.
-
-Key tokens:
-- `--color-accent` → Electric blue `#3b82f6`
-- `--color-navy-900` → Background `#0a0f1e`
-- `--font-mono` → JetBrains Mono (via Geist Mono)
-
----
-
-Built with ❤️ for Saif Eddine Harbaoui
+`VALIDATION.md` records actual results. Local scores are diagnostic, not promises for all devices. Public securityheaders.com rating and delivery must be checked after deployment.

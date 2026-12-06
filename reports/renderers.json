@@ -1,0 +1,17 @@
+[
+  {
+    "scene": "scene scene-globe",
+    "renderer": "webgl",
+    "canvas": true
+  },
+  {
+    "scene": "scene scene-shield",
+    "renderer": "webgl",
+    "canvas": true
+  },
+  {
+    "scene": "scene scene-topology",
+    "renderer": "webgl",
+    "canvas": true
+  }
+]
