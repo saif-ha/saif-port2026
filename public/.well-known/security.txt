@@ -1,0 +1,4 @@
+Contact: mailto:harbaoui-saif29@outlook.com
+Expires: 2027-12-06T00:00:00Z
+Preferred-Languages: en, fr
+Canonical: https://saif-port2026.vercel.app/.well-known/security.txt
