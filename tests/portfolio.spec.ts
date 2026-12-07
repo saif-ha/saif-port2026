@@ -25,8 +25,8 @@ test("responsive layouts, WebGL and reduced-motion screenshots", async ({
   page.on("pageerror", (e) => errors.push(e.message));
   for (const [label, width, height] of [
     ["desktop", 1440, 1000],
-    ["tablet", 820, 1180],
-    ["mobile", 390, 844],
+    ["tablet", 768, 1024],
+    ["mobile", 375, 812],
     ["small", 320, 760],
   ] as const) {
     await page.setViewportSize({ width, height });

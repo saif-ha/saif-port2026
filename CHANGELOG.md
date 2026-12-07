@@ -1,5 +1,11 @@
 # Changelog
 
+## Web 3D design skill — 2026-12-07
+
+- Focused the experience on one globe scene, with matte material, key/rim lighting, Fresnel edge glow and instanced markers. Skills and the divider now use HTML/SVG.
+- Kept the poster visible while the dynamic module loads and until the first frame. Added offscreen/hidden-tab unmounting and context-loss fallback.
+- Added 375/768/1440 px coverage, slow-loading and visibility checks, 4x CPU interaction testing, client-side navigation/heap checks and deferred JavaScript gzip measurement.
+
 ## Visual refinement — 2026-12-06
 
 - Replaced tiny canvas skill labels with sharp HTML headings, larger interactive skill buttons and responsive category panels. Shared coordinates keep the 3D connections aligned; mobile and reduced-motion views retain the same useful controls.

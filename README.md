@@ -28,7 +28,7 @@ The route accepts the production origin (plus its own origin in development). Ex
 
 ## Rendering and security
 
-Server-rendered content; deferred React Three Fiber globe/topology/shield. Reduced motion, mobile, low memory, data-saving or WebGL failure preserves static visuals. `?fallback=1` reproduces the fallback. Procedural geometry, instanced markers, capped DPR, offscreen pause, no external 3D assets. Text skill buttons remain keyboard accessible.
+Server-rendered content; one deferred React Three Fiber globe. The skill map and divider use HTML/SVG instead of additional WebGL contexts. Reduced motion, mobile, low memory, data-saving or WebGL failure preserves static visuals. `?fallback=1` reproduces the fallback. The poster remains visible until the first rendered frame; the canvas unmounts offscreen and on hidden-tab signals. Procedural geometry, instanced markers, capped DPR and no external 3D assets. Skill buttons remain keyboard accessible.
 
 Proxy creates per-request script nonces, requiring dynamic rendering. Inline styles support motion/WebGL layout; production scripts never use unsafe-eval. Other headers are in `next.config.ts`. Vercel Analytics loads only in Vercel environments and must be enabled in the project.
 

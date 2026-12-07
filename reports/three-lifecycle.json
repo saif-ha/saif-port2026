@@ -1,0 +1,16 @@
+{
+  "cpuThrottle": 4,
+  "interactive": true,
+  "navigationCycles": 5,
+  "postUnmountHeapBytes": [
+    9346000,
+    9644148,
+    9880364,
+    10030084,
+    10122192
+  ],
+  "heapGrowthBytes": 776192,
+  "deferredGzipBytes": 245229,
+  "consoleErrors": [],
+  "note": "Chromium software renderer; not a physical-device FPS benchmark or exhaustive leak proof."
+}

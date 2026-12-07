@@ -6,12 +6,12 @@
   },
   {
     "scene": "scene scene-shield",
-    "renderer": "webgl",
-    "canvas": true
+    "renderer": "fallback",
+    "canvas": false
   },
   {
     "scene": "scene scene-topology",
-    "renderer": "webgl",
-    "canvas": true
+    "renderer": "fallback",
+    "canvas": false
   }
 ]

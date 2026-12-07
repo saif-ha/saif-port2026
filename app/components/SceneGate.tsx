@@ -1,6 +1,13 @@
 "use client";
 import dynamic from "next/dynamic";
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Component,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { groups, type Locale } from "../../content/site";
 import { topologyPositions } from "../../content/topology";
 import {
@@ -12,9 +19,9 @@ import {
   ShieldCheck,
 } from "lucide-react";
 const groupIcons = [Radar, ScanLine, Cloud, Network, Code2];
-const Scene = dynamic(() => import("./WorldScene"), {
+const Scene = dynamic(() => import("./GlobeScene"), {
   ssr: false,
-  loading: () => <div className="scene-loading" />,
+  loading: () => null,
 });
 export function StaticGlobe() {
   return (
@@ -91,11 +98,28 @@ export default function SceneGate({
   const [ready, setReady] = useState(false);
   const [visible, setVisible] = useState(false);
   const [lost, setLost] = useState(false);
+  const [painted, setPainted] = useState(false);
+  const [tabVisible, setTabVisible] = useState(true);
+  const showCanvas =
+    ready && visible && tabVisible && !lost && mode === "globe";
+  const markReady = useCallback(() => setPainted(true), []);
+  const markLost = useCallback(() => {
+    setLost(true);
+    setPainted(false);
+  }, []);
   useEffect(() => {
+    const change = () => {
+      setTabVisible(document.visibilityState === "visible");
+      if (document.visibilityState !== "visible") setPainted(false);
+    };
+    change();
+    document.addEventListener("visibilitychange", change);
+    return () => document.removeEventListener("visibilitychange", change);
+  }, []);
+  useEffect(() => {
+    if (mode !== "globe") return;
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const small = matchMedia(
-      mode === "topology" ? "(max-width: 900px)" : "(max-width: 767px)",
-    );
+    const small = matchMedia("(max-width: 767px)");
     let timer: ReturnType<typeof setTimeout>;
     const check = () => {
       clearTimeout(timer);
@@ -112,6 +136,7 @@ export default function SceneGate({
         new URLSearchParams(location.search).has("fallback")
       ) {
         setReady(false);
+        setPainted(false);
         return;
       }
       timer = setTimeout(() => {
@@ -127,7 +152,10 @@ export default function SceneGate({
     motion.addEventListener("change", check);
     small.addEventListener("change", check);
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.isIntersecting),
+      ([entry]) => {
+        setVisible(entry.isIntersecting);
+        if (!entry.isIntersecting) setPainted(false);
+      },
       { threshold: 0.05 },
     );
     if (ref.current) observer.observe(ref.current);
@@ -162,22 +190,23 @@ export default function SceneGate({
       ref={ref}
       className={`scene scene-${mode}`}
       aria-hidden={mode === "topology" ? undefined : true}
-      data-renderer={ready && !lost ? "webgl" : "fallback"}
+      data-renderer={showCanvas && painted ? "webgl" : "fallback"}
     >
       <div className="scene-visual" aria-hidden="true">
-        <Boundary fallback={fallback}>
-          {ready && !lost ? (
-            <Scene
-              mode={mode}
-              visible={visible}
-              lang={lang}
-              onSelect={onSelect}
-              onLost={() => setLost(true)}
-            />
-          ) : (
-            fallback
-          )}
-        </Boundary>
+        <div
+          className={`scene-poster ${showCanvas && painted ? "scene-poster-hidden" : ""}`}
+        >
+          {fallback}
+        </div>
+        {showCanvas && (
+          <div
+            className={`scene-canvas ${painted ? "scene-canvas-ready" : ""}`}
+          >
+            <Boundary fallback={fallback}>
+              <Scene onReady={markReady} onLost={markLost} />
+            </Boundary>
+          </div>
+        )}
       </div>
       {mode === "topology" && (
         <>
