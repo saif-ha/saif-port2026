@@ -14,6 +14,13 @@ export type Project = {
   github?: string;
   story: Record<Locale, Story>;
 };
+const tunisianProjects: Record<string, string> = {
+  "super-control": "تطوير Full Stack بـ FastAPI وWebSocket وAngular.",
+  khedmago: "تطوير تطبيق موبايل بـ Flutter وFirebase.",
+  "educational-management":
+    "منصّة إدارة تعليم بمصادقة JWT وتحكّم في الصلاحيات حسب الأدوار.",
+  ecommerce: "تطوير موقع تجارة إلكترونية بـ PHP وMySQL.",
+};
 // TODO: owner-confirmed repository URLs for projects without a github property.
 export const projects: Project[] = [
   {
@@ -33,6 +40,15 @@ export const projects: Project[] = [
     ],
     flow: ["HTTP", "Fluent Bit", "OpenSearch", "SVM / WAF"],
     story: {
+      ar: {
+        summary:
+          "كشف ذكي لهجمات HTTP، من اللوغات لتخفيف الهجمات مع تفسير القرارات.",
+        problem: "نكشف خمسة أنواع من هجمات HTTP ونفسّر قرارات الموديل.",
+        approach:
+          "لوغات Nginx تمرّ عبر Fluent Bit لـ OpenSearch. TF-IDF وLinear SVM يصنّفوا الطلبات وSHAP يفسّر التوقّعات. تخفيف الهجمات بالـ WAF فيه إمكانية الرجوع في اللاب.",
+        result:
+          "نتيجة F1 بـ 99.58% على HTTPParams. هاذي تجربة على داتا اختبار، موش قياس لدقّة الكشف في بيئة إنتاج.",
+      },
       en: {
         summary:
           "Intelligent HTTP attack detection, from logs to explainable mitigation.",
@@ -71,6 +87,14 @@ export const projects: Project[] = [
     ],
     flow: ["VMware", "Suricata / Zeek", "Wazuh", "Splunk"],
     story: {
+      ar: {
+        summary: "كشف تهديدات الشبكة والأجهزة في لاب فيه عدّة آلات افتراضية.",
+        problem: "نحلّل مسح الشبكة وأحداث SSH وICMP من بيانات الأجهزة والشبكة.",
+        approach:
+          "بيئة VMware فيها عدّة آلات افتراضية تجمع Suricata وZeek وWazuh وSplunk. قواعد التنبيه تربط إشارات الشبكة والأجهزة للتحقيق.",
+        result:
+          "تحقيقات في اللاب على أحداث SSH وICMP ومسح الشبكة، بقواعد كشف. موش نتائج استجابة لحوادث في بيئة إنتاج.",
+      },
       en: {
         summary:
           "Network and host detection across a multi-VM investigation lab.",
@@ -100,6 +124,15 @@ export const projects: Project[] = [
     tech: ["AES-256-GCM", "RSA", "TOTP", "HMAC", "GitLab CI/CD", "Kubernetes"],
     flow: ["TOTP", "AES-256-GCM", "HMAC audit", "Kubernetes"],
     story: {
+      ar: {
+        summary: "مدير أسرار مبني على التشفير وأمان النشر.",
+        problem:
+          "نحمي الأسرار ونحافظ على سجلّ قابل للتدقيق مع نشر مراقب للتحديثات.",
+        approach:
+          "AES-256-GCM وRSA، مصادقة ثنائية بـ TOTP وسجلّ تدقيق HMAC. Pipeline GitLab CI/CD بسبعة مراحل يدعم النشر على Kubernetes.",
+        result:
+          "مشروع يجمع التشفير، المصادقة، سجلّ التدقيق وpipeline للنشر باش يدير الأسرار بأمان.",
+      },
       en: {
         summary:
           "A secrets manager with cryptography and delivery security at its core.",
@@ -129,6 +162,14 @@ export const projects: Project[] = [
     tech: ["AWS", "IAM", "EC2", "S3", "RDS", "CloudTrail", "CloudWatch"],
     flow: ["AWS assets", "10 tests", "Findings", "Remediation"],
     story: {
+      ar: {
+        summary: "تدقيق أمان AWS بالاعتماد على ISO 27001 وNIS2 كمراجع.",
+        problem: "نقيّم ضوابط أمان AWS ونحوّل النقائص لخطّة إصلاح واضحة.",
+        approach:
+          "مراجعة IAM وEC2 وS3 وRDS وCloudTrail وCloudWatch عبر عشرة اختبارات، بالرجوع لـ ISO 27001 وNIS2.",
+        result:
+          "ثمانية اختبارات مغطّاة وزوز مغطّين جزئياً، مع خطّة إصلاح. هذا مشروع تدقيق، موش شهادة مطابقة.",
+      },
       en: {
         summary: "An AWS cloud security audit informed by ISO 27001 and NIS2.",
         problem:
@@ -188,6 +229,12 @@ export const projects: Project[] = [
     category: "development",
     flow: tech,
     story: {
+      ar: {
+        summary: tunisianProjects[slug],
+        problem: tunisianProjects[slug],
+        approach: tech.join(" + "),
+        result: "مشروع Full Stack. نجم نقدّم التفاصيل والوثائق كي نحكيو مباشرة.",
+      },
       en: {
         summary: en,
         problem: en,

@@ -16,6 +16,7 @@ export default function ChallengeSuccess({
   const dialog = useRef<HTMLDialogElement>(null);
   const continueButton = useRef<HTMLButtonElement>(null);
   const fr = lang === "fr";
+  const ar = lang === "ar";
   useEffect(() => {
     const node = dialog.current;
     if (!open || !node) return;
@@ -60,25 +61,35 @@ export default function ChallengeSuccess({
           <button
             className="icon-button success-close"
             onClick={onClose}
-            aria-label={fr ? "Fermer" : "Close"}
+            aria-label={ar ? "سكّر" : fr ? "Fermer" : "Close"}
           >
             <X />
           </button>
           <div className="success-emblem" aria-hidden="true">
             <ShieldCheck size={48} strokeWidth={1.5} />
           </div>
-          <h2 id="success-title">Bravo !</h2>
+          <h2 id="success-title">{ar ? "يعطيك الصحّة!" : "Bravo !"}</h2>
           <p className="success-caption">
-            {fr ? "Challenge résolu." : "Challenge solved."}
+            {ar
+              ? "حلّيت التحدّي."
+              : fr
+                ? "Challenge résolu."
+                : "Challenge solved."}
           </p>
           <p id="success-description">
-            {fr
-              ? "Tu as décodé le message secret. Bien joué, et merci d’avoir exploré mon univers !"
-              : "You decoded the secret message. Nicely done, and thanks for exploring my world!"}
+            {ar
+              ? "فكّيت الميساج السرّي. برافو عليك، ويعيشك على زيارتك!"
+              : fr
+                ? "Tu as décodé le message secret. Bien joué, et merci d’avoir exploré mon univers !"
+                : "You decoded the secret message. Nicely done, and thanks for exploring my world!"}
           </p>
           <code className="success-message">Hello, Saif</code>
           <button className="button" ref={continueButton} onClick={onClose}>
-            {fr ? "Continuer l’exploration" : "Keep exploring"}
+            {ar
+              ? "كمّل اكتشف"
+              : fr
+                ? "Continuer l’exploration"
+                : "Keep exploring"}
           </button>
         </>
       )}

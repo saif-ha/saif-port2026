@@ -5,9 +5,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "/",
     "/fr",
+    "/ar",
     ...projects.flatMap((p) => [
       `/projects/${p.slug}`,
       `/projects/${p.slug}?lang=fr`,
+      `/projects/${p.slug}?lang=ar`,
     ]),
   ].map((path) => ({
     url: origin + path,
@@ -16,8 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ? {
             en: origin + path.split("?")[0],
             fr: origin + path.split("?")[0] + "?lang=fr",
+            "ar-TN": origin + path.split("?")[0] + "?lang=ar",
           }
-        : { en: origin, fr: origin + "/fr" },
+        : { en: origin, fr: origin + "/fr", "ar-TN": origin + "/ar" },
     },
   }));
 }

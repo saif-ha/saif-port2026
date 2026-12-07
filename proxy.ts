@@ -9,14 +9,17 @@ export function proxy(request: NextRequest) {
   h.set("Content-Security-Policy", csp);
   h.set(
     "x-language",
-    request.nextUrl.pathname === "/fr" ||
-      request.nextUrl.searchParams.get("lang") === "fr"
-      ? "fr"
-      : "en",
+    request.nextUrl.pathname === "/ar" ||
+      request.nextUrl.searchParams.get("lang") === "ar"
+      ? "ar"
+      : request.nextUrl.pathname === "/fr" ||
+          request.nextUrl.searchParams.get("lang") === "fr"
+        ? "fr"
+        : "en",
   );
   const response = NextResponse.next({ request: { headers: h } });
   response.headers.set("Content-Security-Policy", csp);
   response.headers.set("Cache-Control", "private, no-store");
   return response;
 }
-export const config = { matcher: ["/", "/fr", "/projects/:path*"] };
+export const config = { matcher: ["/", "/fr", "/ar", "/projects/:path*"] };

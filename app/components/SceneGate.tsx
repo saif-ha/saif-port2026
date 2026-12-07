@@ -212,7 +212,13 @@ export default function SceneGate({
         <>
           <div className="topology-core" aria-hidden="true">
             <ShieldCheck size={32} />
-            <span>{lang === "fr" ? "Sécurité" : "Security"}</span>
+            <span>
+              {lang === "ar"
+                ? "الأمان"
+                : lang === "fr"
+                  ? "Sécurité"
+                  : "Security"}
+            </span>
           </div>
           <div className="topology-cards">
             {groups.map((group, i) => {
@@ -240,9 +246,11 @@ export default function SceneGate({
                     ))}
                   </div>
                   <a href={`#skill-group-${i}`}>
-                    {lang === "fr"
-                      ? `Voir les ${group.skills.length} compétences`
-                      : `View all ${group.skills.length} skills`}{" "}
+                    {lang === "ar"
+                      ? `شوف المهارات الكل (${group.skills.length})`
+                      : lang === "fr"
+                        ? `Voir les ${group.skills.length} compétences`
+                        : `View all ${group.skills.length} skills`}{" "}
                     <span aria-hidden="true">↗</span>
                   </a>
                 </div>

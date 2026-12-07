@@ -14,17 +14,19 @@ export async function generateMetadata({
   searchParams,
 }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const lang = (await searchParams).lang === "fr" ? "fr" : "en";
+  const requested = (await searchParams).lang;
+  const lang = requested === "ar" ? "ar" : requested === "fr" ? "fr" : "en";
   const p = projects.find((p) => p.slug === slug);
   return p
     ? {
         title: p.title,
         description: p.story[lang].summary,
         alternates: {
-          canonical: `/projects/${slug}${lang === "fr" ? "?lang=fr" : ""}`,
+          canonical: `/projects/${slug}${lang === "en" ? "" : `?lang=${lang}`}`,
           languages: {
             en: `/projects/${slug}`,
             fr: `/projects/${slug}?lang=fr`,
+            "ar-TN": `/projects/${slug}?lang=ar`,
           },
         },
         openGraph: {
@@ -37,7 +39,8 @@ export async function generateMetadata({
 }
 export default async function ProjectPage({ params, searchParams }: Props) {
   const { slug } = await params;
-  const lang = (await searchParams).lang === "fr" ? "fr" : "en";
+  const requested = (await searchParams).lang;
+  const lang = requested === "ar" ? "ar" : requested === "fr" ? "fr" : "en";
   const p = projects.find((p) => p.slug === slug);
   if (!p) notFound();
   const c = copy[lang];
@@ -47,7 +50,7 @@ export default async function ProjectPage({ params, searchParams }: Props) {
       <Language lang={lang} />
       <Link
         className="text-link"
-        href={`${lang === "fr" ? "/fr" : "/"}#projects`}
+        href={`${lang === "en" ? "/" : `/${lang}`}#projects`}
       >
         ← {c.back}
       </Link>
@@ -72,7 +75,7 @@ export default async function ProjectPage({ params, searchParams }: Props) {
       )}
       <Link
         className="button primary"
-        href={`${lang === "fr" ? "/fr" : "/"}#contact`}
+        href={`${lang === "en" ? "/" : `/${lang}`}#contact`}
       >
         {c.contact}
       </Link>

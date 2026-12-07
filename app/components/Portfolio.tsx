@@ -41,7 +41,7 @@ export default function Portfolio({ lang }: { lang: Locale }) {
   const [category, setCategory] = useState("all");
   const [terminal, setTerminal] = useState(false);
   const [output, setOutput] = useState(
-    "help · whoami · projects · skills · certs · contact · resume · theme · lang fr|en · matrix · hack",
+    "help · whoami · projects · skills · certs · contact · resume · theme · lang fr|en|ar · matrix · hack",
   );
   const [effect, setEffect] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -149,7 +149,7 @@ export default function Portfolio({ lang }: { lang: Locale }) {
     };
     if (cmd === "help")
       setOutput(
-        "help · whoami · projects · skills · certs · contact · resume · theme · lang fr|en · matrix · hack",
+        "help · whoami · projects · skills · certs · contact · resume · theme · lang fr|en|ar · matrix · hack",
       );
     else if (cmd === "whoami")
       setOutput(`Saif Eddine Harbaoui — ${c.headline}`);
@@ -164,13 +164,15 @@ export default function Portfolio({ lang }: { lang: Locale }) {
     } else if (cmd === "theme") {
       theme();
       setOutput("✓");
-    } else if (cmd === "lang fr" || cmd === "lang en")
-      router.push(cmd === "lang fr" ? "/fr" : "/");
+    } else if (cmd === "lang fr" || cmd === "lang en" || cmd === "lang ar")
+      router.push(cmd === "lang ar" ? "/ar" : cmd === "lang fr" ? "/fr" : "/");
     else if (cmd === "matrix" || cmd === "hack") {
       setOutput(
-        lang === "fr"
-          ? "Simulation locale. Aucun système contacté."
-          : "Local simulation. No systems contacted.",
+        lang === "ar"
+          ? "محاكاة محليّة. ما اتّصلنا بحتّى نظام."
+          : lang === "fr"
+            ? "Simulation locale. Aucun système contacté."
+            : "Local simulation. No systems contacted.",
       );
       setEffect(true);
       if (timer.current) clearTimeout(timer.current);
@@ -209,19 +211,26 @@ export default function Portfolio({ lang }: { lang: Locale }) {
   const counts = [2 + (tick % 3), 4 + (tick % 2), 3, 1];
   const total = counts.reduce((a, b) => a + b, 0);
   const events =
-    lang === "fr"
+    lang === "ar"
       ? [
-          "Scan réseau détecté",
-          "Échec d'authentification SSH",
-          "Requête HTTP signalée",
-          "Événement ICMP observé",
+          "رصدنا مسح للشبكة",
+          "فشلت مصادقة SSH",
+          "طلب HTTP مشبوه",
+          "رصدنا حدث ICMP",
         ]
-      : [
-          "Network scan detected",
-          "SSH authentication failure",
-          "HTTP request flagged",
-          "ICMP event observed",
-        ];
+      : lang === "fr"
+        ? [
+            "Scan réseau détecté",
+            "Échec d'authentification SSH",
+            "Requête HTTP signalée",
+            "Événement ICMP observé",
+          ]
+        : [
+            "Network scan detected",
+            "SSH authentication failure",
+            "HTTP request flagged",
+            "ICMP event observed",
+          ];
   return (
     <>
       <Language lang={lang} />
@@ -233,20 +242,26 @@ export default function Portfolio({ lang }: { lang: Locale }) {
         style={{ scaleX: scrollYProgress }}
       />
       <header className="header">
-        <Link href={lang === "fr" ? "/fr" : "/"} className="brand">
+        <Link href={lang === "en" ? "/" : `/${lang}`} className="brand">
           <span className="brand-mark">s/h</span>
           <span>
             Saif Harbaoui
             <span className="brand-sub">
-              {lang === "fr"
-                ? "Développement & sécurité"
-                : "Development & security"}
+              {lang === "ar"
+                ? "التطوير والأمن السيبراني"
+                : lang === "fr"
+                  ? "Développement & sécurité"
+                  : "Development & security"}
             </span>
           </span>
         </Link>
         <nav
           aria-label={
-            lang === "fr" ? "Navigation principale" : "Main navigation"
+            lang === "ar"
+              ? "القائمة الرئيسية"
+              : lang === "fr"
+                ? "Navigation principale"
+                : "Main navigation"
           }
         >
           {["projects", "skills", "credentials", "contact"].map((id, i) => (
@@ -260,18 +275,36 @@ export default function Portfolio({ lang }: { lang: Locale }) {
           ))}
         </nav>
         <div className="nav-actions">
-          <Link
-            className="language"
-            href={lang === "fr" ? "/" : "/fr"}
-            hrefLang={lang === "fr" ? "en" : "fr"}
+          <div
+            className="language-switcher"
             aria-label={
-              lang === "fr"
-                ? "EN — Switch to English"
-                : "FR — Passer en français"
+              lang === "ar"
+                ? "اختار اللغة"
+                : lang === "fr"
+                  ? "Choisir la langue"
+                  : "Choose language"
             }
           >
-            {lang === "fr" ? "EN" : "FR"}
-          </Link>
+            {(
+              [
+                ["en", "EN", "English"],
+                ["fr", "FR", "Français"],
+                ["ar", "تونسي", "العربية التونسية"],
+              ] as const
+            ).map(([locale, label, name]) => (
+              <Link
+                key={locale}
+                className="language"
+                href={locale === "en" ? "/" : `/${locale}`}
+                hrefLang={locale === "ar" ? "ar-TN" : locale}
+                lang={locale === "ar" ? "ar-TN" : locale}
+                aria-label={`${label} — ${name}`}
+                aria-current={lang === locale ? "page" : undefined}
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
           <button className="icon-button" onClick={theme} aria-label={c.theme}>
             <SunMoon size={18} />
           </button>
@@ -326,14 +359,22 @@ export default function Portfolio({ lang }: { lang: Locale }) {
             <div className="hero-capability capability-detection">
               <Radar size={20} />
               <span>
-                {lang === "fr" ? "Détection" : "Detection"}
+                {lang === "ar"
+                  ? "كشف التهديدات"
+                  : lang === "fr"
+                    ? "Détection"
+                    : "Detection"}
                 <small>SOC / Blue Team</small>
               </span>
             </div>
             <div className="hero-capability capability-cloud">
               <Cloud size={20} />
               <span>
-                {lang === "fr" ? "Sécurité cloud" : "Cloud security"}
+                {lang === "ar"
+                  ? "أمان الكلاود"
+                  : lang === "fr"
+                    ? "Sécurité cloud"
+                    : "Cloud security"}
                 <small>AWS / DevSecOps</small>
               </span>
             </div>
@@ -423,7 +464,7 @@ export default function Portfolio({ lang }: { lang: Locale }) {
                   </div>
                   <Link
                     className="project-link"
-                    href={`/projects/${p.slug}${lang === "fr" ? "?lang=fr" : ""}`}
+                    href={`/projects/${p.slug}${lang === "en" ? "" : `?lang=${lang}`}`}
                   >
                     {c.details}
                     <ArrowUpRight size={18} />
@@ -583,7 +624,11 @@ export default function Portfolio({ lang }: { lang: Locale }) {
                 <h3>INE Certified Cloud Associate</h3>
                 <p>
                   INE · {c.issued}{" "}
-                  {lang === "fr" ? "6 décembre 2026" : "December 6, 2026"}
+                  {lang === "ar"
+                    ? "6 ديسمبر 2026"
+                    : lang === "fr"
+                      ? "6 décembre 2026"
+                      : "December 6, 2026"}
                 </p>
                 <p>ID 202964595</p>
                 <a
@@ -612,11 +657,19 @@ export default function Portfolio({ lang }: { lang: Locale }) {
                 <h3>Introduction to Critical Infrastructure Protection</h3>
                 <p>
                   OPSWAT Academy · {c.issued}{" "}
-                  {lang === "fr" ? "18 novembre 2026" : "November 18, 2026"}
+                  {lang === "ar"
+                    ? "18 نوفمبر 2026"
+                    : lang === "fr"
+                      ? "18 novembre 2026"
+                      : "November 18, 2026"}
                 </p>
                 <p>
                   {c.expires}{" "}
-                  {lang === "fr" ? "18 novembre 2027" : "November 18, 2027"}
+                  {lang === "ar"
+                    ? "18 نوفمبر 2027"
+                    : lang === "fr"
+                      ? "18 novembre 2027"
+                      : "November 18, 2027"}
                 </p>
                 <a
                   className="text-link"

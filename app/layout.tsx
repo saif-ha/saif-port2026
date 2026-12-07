@@ -42,7 +42,14 @@ export default async function RootLayout({
   const nonce = h.get("x-nonce") || undefined;
   return (
     <html
-      lang={h.get("x-language") === "fr" ? "fr" : "en"}
+      lang={
+        h.get("x-language") === "ar"
+          ? "ar-TN"
+          : h.get("x-language") === "fr"
+            ? "fr"
+            : "en"
+      }
+      dir={h.get("x-language") === "ar" ? "rtl" : "ltr"}
       className={`${display.variable} ${body.variable}`}
       suppressHydrationWarning
     >

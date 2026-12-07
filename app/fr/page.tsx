@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: copy.fr.bio,
   alternates: {
     canonical: "/fr",
-    languages: { en: "/", fr: "/fr", "x-default": "/" },
+    languages: { en: "/", fr: "/fr", "ar-TN": "/ar", "x-default": "/" },
   },
   openGraph: {
     locale: "fr_FR",

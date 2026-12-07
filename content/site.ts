@@ -1,4 +1,4 @@
-export type Locale = "en" | "fr";
+export type Locale = "en" | "fr" | "ar";
 export const origin = "https://saif-port2026.vercel.app";
 export const email = "harbaoui-saif29@outlook.com";
 export const headline =
@@ -157,10 +157,89 @@ export const copy = {
     high: "Élevée",
     critical: "Critique",
   },
+  ar: {
+    nav: ["المشاريع", "المهارات", "المسار", "نتواصلو"],
+    cv: "حمّل الـ CV",
+    skip: "امشي للمحتوى",
+    available: "نلوّج على ستاج PFE · 2027",
+    headline: "مطوّر Full Stack وطالب هندسة في الأمن السيبراني",
+    subtitle:
+      "SOC · Blue Team · DevSecOps — نلوّج على ستاج PFE مدّتو 6 شهور في 2027",
+    intro:
+      "نطوّر تطبيقات ويب ونخدم على كيفاش نحميهم. من كشف هجمات HTTP لتدقيق أمان الكلاود، نربط التطوير بالأمن السيبراني.",
+    work: "شوف خدمتي",
+    contact: "نحكيو؟",
+    globe: "تصوّر توضيحي للتهديدات · موش بيانات مباشرة",
+    tunis: "تونس العاصمة، تونس",
+    projects: "نطوّر باش نفهم. نصمّم باش نحمي.",
+    projectIntro:
+      "مشاريع أمن سيبراني وتجارب في اللاب، ومعاهم مشاريع Full Stack.",
+    security: "الأمن والبنية التحتية",
+    development: "تطوير Full Stack",
+    all: "المشاريع الكل",
+    details: "شوف تفاصيل المشروع",
+    source: "الكود المصدري",
+    clear: "نحّي الفلتر",
+    empty: "ما فماش مشاريع في الاختيار هذا. شوف المشاريع الكل.",
+    skills: "مهارات تكمّل بعضها",
+    skillIntro:
+      "اختار مهارة باش تشوف المشاريع المرتبطة بيها. تلقى المهارات الكل زادة في القائمة لتحت.",
+    about: "التطوير يلتقى بالحماية.",
+    bio: "أنا سيف الدين الحرباوي، طالب هندسة في الأمن السيبراني، اختصاص SSIR في جامعة TEK-UP بتونس. نخدم على كشف التهديدات، تدقيق أمان الكلاود والتطوير الآمن، ونطوّر تطبيقات Full Stack. نلوّج على ستاج PFE مدّتو ستّة شهور في 2027، بالأساس في تونس ومنفتح زادة على الخدمة عن بُعد.",
+    badge: "طالب أمن سيبراني · TEK-UP",
+    credentials: "نتعلّم، ونوري الدليل.",
+    verify: "تثبّت",
+    certificate: "شوف الشهادة",
+    training: "تكوين",
+    issued: "تاريخ الإصدار",
+    expires: "صالحة لين",
+    experience: "الخبرة والقراية",
+    soc: "داخل اللاب",
+    simulation: "محاكاة — أحداث اصطناعية، موش مراقبة مباشرة",
+    severity: "توزيع مستوى الخطورة",
+    tactics: "خريطة التكتيكات",
+    pause: "وقّف المحاكاة",
+    resume: "كمّل المحاكاة",
+    contactTitle: "نبنيو الخطوة الجاية بأمان.",
+    contactBody:
+      "تلوّج على مطوّر يحب يتعلّم ويخمّم في الأمان؟ نحكيو على ستاج PFE مدّتو ستّة شهور في SOC ولا Blue Team ولا DevSecOps.",
+    name: "الاسم",
+    message: "الميساج",
+    send: "ابعث الميساج",
+    sending: "قاعد يتبعث…",
+    sent: "تقبّل الميساج للإرسال. يعطيك الصحّة!",
+    failed: "الميساج ما تبعثش. استعمل رابط الإيميل لتحت.",
+    direct: "ولا ابعثلي إيميل مباشرة",
+    terminal: "قائمة الأوامر",
+    close: "سكّر",
+    command: "اكتب أمر",
+    commandError: "الأمر موش معروف. جرّب help.",
+    puzzle: "تحدّي صغير",
+    puzzleText: "فكّ تشفير الميساج هذا من Base64 باش تلقى رابط للتواصل.",
+    answer: "إجابتك بعد فكّ التشفير",
+    solve: "تثبّت من الإجابة",
+    retry: "موش هكّا. عاود جرّب تفكّ نصّ Base64.",
+    solved: "يعطيك الصحّة! يلا نحكيو.",
+    problem: "المشكل",
+    approach: "كيفاش خدمت عليه",
+    result: "النتيجة",
+    back: "ارجع للبورتفوليو",
+    footer: "نخدم بفضول، ونثبت بالدليل.",
+    theme: "بدّل بين الثيم الفاتح والغامق",
+    filter: "فلتر حسب المهارة",
+    low: "ضعيفة",
+    medium: "متوسّطة",
+    high: "عالية",
+    critical: "حرجة",
+  },
 } as const;
 export const groups = [
   {
-    name: { en: "SOC & Detection", fr: "SOC & Détection" },
+    name: {
+      en: "SOC & Detection",
+      fr: "SOC & Détection",
+      ar: "SOC وكشف التهديدات",
+    },
     skills: [
       "OpenSearch",
       "Fluent Bit",
@@ -174,7 +253,11 @@ export const groups = [
     ],
   },
   {
-    name: { en: "Offensive / Defensive", fr: "Offensif / Défensif" },
+    name: {
+      en: "Offensive / Defensive",
+      fr: "Offensif / Défensif",
+      ar: "الهجوم والدفاع",
+    },
     skills: [
       "Nmap",
       "OWASP ZAP",
@@ -187,7 +270,11 @@ export const groups = [
     ],
   },
   {
-    name: { en: "Cloud & DevSecOps", fr: "Cloud & DevSecOps" },
+    name: {
+      en: "Cloud & DevSecOps",
+      fr: "Cloud & DevSecOps",
+      ar: "الكلاود وDevSecOps",
+    },
     skills: [
       "AWS",
       "IAM",
@@ -207,7 +294,11 @@ export const groups = [
     ],
   },
   {
-    name: { en: "Networking & Systems", fr: "Réseaux & Systèmes" },
+    name: {
+      en: "Networking & Systems",
+      fr: "Réseaux & Systèmes",
+      ar: "الشبكات والأنظمة",
+    },
     skills: [
       "Linux",
       "Bash",
@@ -221,7 +312,11 @@ export const groups = [
     ],
   },
   {
-    name: { en: "Development & ML", fr: "Développement & ML" },
+    name: {
+      en: "Development & ML",
+      fr: "Développement & ML",
+      ar: "التطوير وتعلّم الآلة",
+    },
     skills: [
       "Python",
       "FastAPI",
@@ -243,35 +338,41 @@ export const timeline = [
     title: "TEK-UP University",
     en: "Cybersecurity engineering cycle · In progress",
     fr: "Cycle ingénieur en cybersécurité · En cours",
+    ar: "هندسة الأمن السيبراني · مازلت نقرى",
   },
   {
     date: "2021–2024",
     title: "Licence en sciences de l'informatique",
     en: "Software engineering",
     fr: "Génie logiciel",
+    ar: "هندسة البرمجيات",
   },
   {
     date: "Jan–May 2024",
     title: "DXC Technology",
     en: "Software engineering intern",
     fr: "Stage en génie logiciel · jan.–mai 2024",
+    ar: "ستاج في هندسة البرمجيات · جانفي–ماي 2024",
   },
   {
     date: "Jul 2023",
     title: "BeeCoders",
     en: "Web development intern",
     fr: "Stage en développement web · juillet 2023",
+    ar: "ستاج تطوير ويب · جويلية 2023",
   },
   {
     date: "Jul 2022",
     title: "ZPA",
     en: "IT intern",
     fr: "Stage informatique · juillet 2022",
+    ar: "ستاج إعلامية · جويلية 2022",
   },
   {
     date: "2022–",
     title: "Freelance",
     en: "Web developer · PHP, Laravel, JavaScript, MySQL",
     fr: "Développeur web · PHP, Laravel, JavaScript, MySQL",
+    ar: "مطوّر ويب · PHP، Laravel، JavaScript، MySQL",
   },
 ];

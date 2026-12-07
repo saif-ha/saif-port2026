@@ -1173,3 +1173,66 @@ body {
     display: none;
   }
 }
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  direction: ltr;
+}
+.language-switcher .language {
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.language-switcher [aria-current="page"] {
+  color: var(--accent);
+  background: var(--raised);
+}
+[dir="rtl"] {
+  --body: Tahoma, Arial, sans-serif;
+  --display: Tahoma, Arial, sans-serif;
+}
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  letter-spacing: normal;
+  line-height: 1.5;
+}
+[dir="rtl"] .hero-name {
+  letter-spacing: normal;
+}
+[dir="rtl"] .hero-name,
+[dir="rtl"] .brand-mark,
+[dir="rtl"] code,
+[dir="rtl"] .architecture,
+[dir="rtl"] .terminal form,
+[dir="rtl"] input[type="email"],
+[dir="rtl"] #answer {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+[dir="rtl"] .topology-card,
+[dir="rtl"] .project,
+[dir="rtl"] .detail {
+  text-align: start;
+}
+[dir="rtl"] .success-close {
+  right: auto;
+  left: 12px;
+}
+[dir="rtl"] .success-caption {
+  line-height: 1.6;
+}
+@media (max-width: 420px) {
+  .header {
+    padding-inline: 10px;
+  }
+  .nav-actions {
+    gap: 4px;
+  }
+  .language-switcher .language {
+    min-width: 28px;
+    padding-inline: 3px;
+  }
+}
