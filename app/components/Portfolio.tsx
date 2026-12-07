@@ -29,6 +29,7 @@ import { projects } from "../../content/projects";
 import SceneGate from "./SceneGate";
 import Architecture from "./Architecture";
 import Language from "./Language";
+import ChallengeSuccess from "./ChallengeSuccess";
 
 export default function Portfolio({ lang }: { lang: Locale }) {
   const router = useRouter();
@@ -50,6 +51,7 @@ export default function Portfolio({ lang }: { lang: Locale }) {
     "idle",
   );
   const [solved, setSolved] = useState(false);
+  const [celebrating, setCelebrating] = useState(false);
   const [attempt, setAttempt] = useState(false);
   const [paused, setPaused] = useState(false);
   const [tick, setTick] = useState(0);
@@ -747,10 +749,11 @@ export default function Portfolio({ lang }: { lang: Locale }) {
               onSubmit={(e) => {
                 e.preventDefault();
                 setAttempt(true);
-                setSolved(
+                const correct =
                   String(new FormData(e.currentTarget).get("answer")).trim() ===
-                    "Hello, Saif",
-                );
+                  "Hello, Saif";
+                setSolved(correct);
+                if (correct) setCelebrating(true);
               }}
             >
               <label className="sr-only" htmlFor="answer">
@@ -771,6 +774,11 @@ export default function Portfolio({ lang }: { lang: Locale }) {
           </details>
         </section>
       </main>
+      <ChallengeSuccess
+        open={celebrating}
+        onClose={() => setCelebrating(false)}
+        lang={lang}
+      />
       <footer className="wrap footer">
         <span>© 2026 Saif Eddine Harbaoui</span>
         <span>{c.footer}</span>

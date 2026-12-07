@@ -1053,3 +1053,123 @@ body {
     transform: none;
   }
 }
+
+/* A brief celebration, triggered only by a correct challenge answer. */
+.challenge-success {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 46px 28px 32px;
+  border: 1px solid var(--accent);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: center;
+  box-shadow: 0 24px 100px #0008;
+}
+.challenge-success::backdrop {
+  background: #030c16b8;
+  backdrop-filter: blur(8px);
+}
+.challenge-success[open] {
+  animation: success-arrive 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.success-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 2;
+}
+.success-emblem {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--raised);
+  border: 1px solid var(--accent);
+}
+.challenge-success h2 {
+  margin: 0;
+  font-size: clamp(42px, 10vw, 64px);
+  line-height: 1.1;
+}
+.challenge-success .success-caption {
+  color: var(--accent);
+  font-size: 21px;
+  margin: 12px 0;
+}
+.success-message {
+  display: block;
+  margin: 22px auto;
+  color: var(--accent);
+}
+.challenge-success .button {
+  position: relative;
+}
+.success-confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.success-confetti i {
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: 7px;
+  height: 12px;
+  background: #78e4ef;
+  opacity: 0;
+  animation: success-confetti 2.6s var(--delay) ease-out both;
+}
+.success-confetti i:nth-child(3n) {
+  background: #f4d986;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+}
+.success-confetti i:nth-child(3n + 1) {
+  background: #e8faff;
+}
+@keyframes success-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes success-confetti {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), 520px) rotate(var(--spin));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .challenge-success[open],
+  .success-confetti i {
+    animation: none;
+  }
+  .success-confetti {
+    display: none;
+  }
+}
