@@ -110,7 +110,9 @@ test("language, filtering, project routes, terminal, CTF, theme", async ({
   await expect(
     page.getByRole("link", { name: "Nice. Let's talk." }),
   ).toBeVisible();
-  await page.getByRole("link", { name: /Passer en français/ }).click();
+  await expect(page.getByRole("dialog", { name: "Bravo !" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: "FR — Français", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "fr");
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "étudiant",
